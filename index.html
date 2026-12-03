@@ -1,25 +1,54 @@
+
 <!DOCTYPE html>
 <html lang="ms">
+
 <head>
-<meta charset="UTF-8">
-<!-- Supaya laman muat dengan betul di skrin telefon -->
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kantin KVKS</title>
-<!-- Path relatif: masuk folder css, ambil style.css -->
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+
+    <!-- Supaya laman muat dengan betul di skrin telefon -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Nama aplikasi -->
+    <title>Kantin KVKS</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Warna tema aplikasi -->
+    <meta name="theme-color" content="#0175c2">
+
+    <!-- Ikon aplikasi -->
+    <link rel="icon" href="img/icon-192.png" type="image/png">
+
+    <!-- Path relatif: masuk folder css, ambil style.css -->
+    <link rel="stylesheet" href="css/style.css">
+
 </head>
+
 <body>
-<header class="bar-atas">
-<img src="img/logo.png" alt="Logo Kantin KVKS" width="40" height="40">
-<h1>Kantin KVKS</h1>
-</header>
-<main class="kandungan">
-<p id="tarikh" class="tarikh">Memuatkan tarikh…</p>
-<h2>Menu hari ini</h2>
-<ul id="senarai-menu" class="senarai-menu"></ul>
-<p class="nota-kaki">Harga dalam Ringgit Malaysia (RM).</p>
-</main>
-<!-- Path relatif: masuk folder js, ambil app.js. defer = tunggu HTML siap dahulu -->
-<script src="js/app.js" defer></script>
+
+    <header class="bar-atas">
+        <img src="img/logo.png" alt="Logo Kantin KVKS" width="40" height="40">
+        <h1>Kantin KVKS</h1>
+    </header>
+
+    <main class="kandungan">
+
+        <p id="tarikh" class="tarikh">Memuatkan tarikh…</p>
+
+        <h2>Menu hari ini</h2>
+
+        <ul id="senarai-menu" class="senarai-menu"></ul>
+
+        <p class="nota-kaki">
+            Harga dalam Ringgit Malaysia (RM).
+        </p>
+
+    </main>
+
+    <!-- Path relatif: masuk folder js, ambil app.js -->
+    <!-- defer = tunggu HTML siap dahulu -->
+    <script src="js/app.js" defer></script>
+
 </body>
 </html>
