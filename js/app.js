@@ -89,10 +89,8 @@ if (elemenTarikh) {
 }
 
 // ==========================================
-// 5. PAPAR MENU HARI INI
+// 5. FUNGSI PAPAR MENU
 // ==========================================
-
-const senarai = document.querySelector('#senarai-menu');
 
 function paparMenu(menu, elemen) {
     if (!elemen) return;
@@ -115,13 +113,126 @@ function paparMenu(menu, elemen) {
     });
 }
 
-paparMenu(senaraiMenu, senarai);
+// Papar menu hari ini
+paparMenu(
+    senaraiMenu,
+    document.querySelector('#senarai-menu')
+);
 
 // ==========================================
-// 6. JUMLAH MENU
+// 6. MENU MINGGUAN
 // ==========================================
 
-console.log('Jumlah menu hari ini:', senaraiMenu.length);
+const pilihanHari = document.querySelector('#pilihan-hari');
+const senaraiMenuMingguan = document.querySelector('#senarai-menu-mingguan');
+const tajukHari = document.querySelector('#tajuk-hari');
+
+function paparMenuMingguan(hari) {
+
+    const dataHari = menuMingguan.find(
+        item => item.hari === hari
+    );
+
+    if (!dataHari) return;
+
+    if (tajukHari) {
+        tajukHari.textContent = 'Menu ' + hari;
+    }
+
+    paparMenu(dataHari.menu, senaraiMenuMingguan);
+
+    // Tandakan hari yang dipilih
+    if (pilihanHari) {
+        pilihanHari.querySelectorAll('button').forEach(button => {
+            button.classList.toggle(
+                'dipilih',
+                button.dataset.hari === hari
+            );
+        });
+    }
+}
+
+// Klik pilihan hari
+if (pilihanHari) {
+    pilihanHari.addEventListener('click', function(event) {
+
+        const button = event.target.closest('button');
+
+        if (!button) return;
+
+        paparMenuMingguan(button.dataset.hari);
+
+    });
+}
+
+// Paparan awal menu Isnin
+paparMenuMingguan('Isnin');
+
+// ==========================================
+// 7. NAVIGASI TIGA HALAMAN
+// ==========================================
+
+const butangNavigasi = document.querySelectorAll('.nav-item');
+
+const semuaHalaman = document.querySelectorAll('.halaman');
+
+butangNavigasi.forEach(button => {
+
+    button.addEventListener('click', function() {
+
+        const halamanDipilih = button.dataset.halaman;
+
+        // Sembunyikan semua halaman
+        semuaHalaman.forEach(halaman => {
+
+            halaman.hidden = true;
+            halaman.classList.remove('aktif');
+
+        });
+
+        // Paparkan halaman pilihan
+        const halamanAktif = document.getElementById(halamanDipilih);
+
+        if (halamanAktif) {
+            halamanAktif.hidden = false;
+            halamanAktif.classList.add('aktif');
+        }
+
+        // Kemaskini navigasi aktif
+        butangNavigasi.forEach(nav => {
+
+            nav.classList.toggle(
+                'aktif',
+                nav === button
+            );
+
+        });
+
+        // Kembali ke bahagian atas
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+
+    });
+
+});
+
+// ==========================================
+// 8. MAKLUMAT KANTIN
+// ==========================================
+
+console.log('Nama kantin:', maklumatKantin.nama);
+console.log('Telefon:', maklumatKantin.telefon);
+
+// ==========================================
+// 9. JUMLAH MENU
+// ==========================================
+
+console.log(
+    'Jumlah menu hari ini:',
+    senaraiMenu.length
+);
 
 console.log(
     'Jumlah menu mingguan:',
@@ -129,3 +240,5 @@ console.log(
         return jumlah + hari.menu.length;
     }, 0)
 );
+
+console.log('Aplikasi Kantin KVKS berjaya dimuatkan.');
