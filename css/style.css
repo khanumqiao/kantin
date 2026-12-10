@@ -1,268 +1,49 @@
-
 /* ==============================
-   ASAS APLIKASI
+   BUTANG HUBUNGI KANTIN
 ============================== */
 
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    background: #f4f7fb;
-    color: #1b2430;
-}
-
-/* Pastikan halaman tersembunyi tidak dipaparkan */
-[hidden] {
-    display: none !important;
-}
-
-/* ==============================
-   HEADER
-============================== */
-
-.bar-atas {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    background: #0175c2;
-    color: white;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.bar-atas h1 {
-    margin: 0;
-    font-size: 20px;
-}
-
-.bar-atas img {
-    border-radius: 8px;
-    background: white;
-}
-
-/* ==============================
-   KANDUNGAN UTAMA
-============================== */
-
-.kandungan {
-    padding: 16px;
-    max-width: 600px;
-    margin: 0 auto;
-    padding-bottom: 100px;
-}
-
-.halaman {
-    animation: muncul 0.25s ease;
-}
-
-@keyframes muncul {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.halaman h2 {
-    margin-top: 12px;
-    margin-bottom: 8px;
-    font-size: 22px;
-    color: #1b2430;
-}
-
-.halaman p {
-    line-height: 1.6;
-}
-
-.tarikh {
-    color: #5b6b7f;
-    margin: 0 0 8px;
-    font-size: 14px;
-}
-
-/* ==============================
-   KAD MENU
-============================== */
-
-.senarai-menu {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 10px;
-}
-
-.kad-menu {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 15px 16px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
-    border: 1px solid #e8eef5;
-}
-
-.harga {
-    font-weight: bold;
-    color: #0175c2;
-    white-space: nowrap;
-}
-
-/* ==============================
-   PILIHAN HARI MINGGUAN
-============================== */
-
-.pilihan-hari {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 8px 0 14px;
-}
-
-.pilihan-hari button {
-    flex: 1;
-    min-width: 65px;
-    padding: 10px 12px;
-    border: 1px solid #d5e3ef;
-    border-radius: 10px;
-    background: white;
-    color: #0175c2;
-    font-size: 13px;
+.nombor-telefon {
     font-weight: 600;
-    cursor: pointer;
-}
-
-.pilihan-hari button.dipilih {
-    background: #0175c2;
-    color: white;
-    border-color: #0175c2;
-}
-
-/* ==============================
-   MAKLUMAT KANTIN
-============================== */
-
-.kad-maklumat {
-    background: white;
-    padding: 18px;
-    margin-top: 14px;
-    border-radius: 14px;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
-    border: 1px solid #e8eef5;
-}
-
-.kad-maklumat h3 {
-    margin-top: 0;
-    color: #0175c2;
-}
-
-.kad-maklumat p {
-    margin-bottom: 10px;
+    color: #1b2430;
 }
 
 .tindakan-kantin {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 18px;
 }
 
 .butang-kantin {
-    display: inline-block;
-    padding: 11px 16px;
+    flex: 1;
+    min-width: 130px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 16px;
     border-radius: 10px;
-    background: #0175c2;
     color: white;
     text-decoration: none;
     font-weight: 600;
     font-size: 14px;
+    text-align: center;
+    transition: 0.2s ease;
 }
 
-.butang-kantin:hover {
+/* Butang WhatsApp */
+.butang-whatsapp {
+    background: #25D366;
+}
+
+.butang-whatsapp:hover {
+    background: #1da851;
+}
+
+/* Butang Telefon */
+.butang-telefon {
+    background: #0175c2;
+}
+
+.butang-telefon:hover {
     background: #005d9c;
-}
-
-/* ==============================
-   NAVIGATION BAWAH
-============================== */
-
-.navigasi-bawah {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background: white;
-    border-top: 1px solid #e0e7ef;
-    padding: 10px 6px;
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
-    box-shadow: 0 -2px 8px rgb(0 0 0 / 0.06);
-    z-index: 20;
-}
-
-.nav-item {
-    flex: 1;
-    border: none;
-    background: transparent;
-    color: #718096;
-    padding: 8px 4px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.nav-item.aktif {
-    color: #0175c2;
-}
-
-.nav-item:focus-visible,
-.pilihan-hari button:focus-visible,
-.butang-kantin:focus-visible {
-    outline: 3px solid #80c9f5;
-    outline-offset: 3px;
-}
-
-/* ==============================
-   NOTA KAKI
-============================== */
-
-.nota-kaki {
-    font-size: 13px;
-    color: #5b6b7f;
-    line-height: 1.5;
-}
-
-/* ==============================
-   PAPARAN TELEFON
-============================== */
-
-@media (max-width: 400px) {
-    .bar-atas h1 {
-        font-size: 18px;
-    }
-
-    .kandungan {
-        padding: 14px;
-        padding-bottom: 100px;
-    }
-
-    .kad-menu {
-        padding: 13px;
-    }
-
-    .nav-item {
-        font-size: 11px;
-    }
 }
