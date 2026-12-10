@@ -20,21 +20,25 @@
     <!-- Ikon aplikasi -->
     <link rel="icon" href="img/icon-192.png" type="image/png">
 
-    <!-- Path relatif: masuk folder css, ambil style.css -->
+    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
-
 </head>
 
 <body>
 
     <header class="bar-atas">
-        <img src="img/logo.png" alt="Logo Kantin KVKS" width="40" height="40">
+        <img src="img/logo.png"
+             alt="Logo Kantin KVKS"
+             width="40"
+             height="40">
         <h1>Kantin KVKS</h1>
     </header>
 
     <main class="kandungan">
 
-        <p id="tarikh" class="tarikh">Memuatkan tarikh…</p>
+        <p id="tarikh" class="tarikh">
+            Memuatkan tarikh…
+        </p>
 
         <h2>Menu hari ini</h2>
 
@@ -46,9 +50,36 @@
 
     </main>
 
-    <!-- Path relatif: masuk folder js, ambil app.js -->
-    <!-- defer = tunggu HTML siap dahulu -->
+    <!-- JavaScript aplikasi -->
     <script src="js/app.js" defer></script>
+
+    <!-- Pendaftaran Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+
+            window.addEventListener('load', function () {
+
+                navigator.serviceWorker.register(
+                    './service-worker.js',
+                    { scope: './' }
+                )
+                .then(function (registration) {
+                    console.log(
+                        'Service Worker berjaya didaftarkan:',
+                        registration.scope
+                    );
+                })
+                .catch(function (error) {
+                    console.error(
+                        'Service Worker gagal didaftarkan:',
+                        error
+                    );
+                });
+
+            });
+
+        }
+    </script>
 
 </body>
 </html>
