@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'kantin-kvks-v2';
+const CACHE_NAME = 'kantin-kvks-v3';
 
 // Fail aplikasi yang akan disimpan dalam cache
 const APP_SHELL = [
